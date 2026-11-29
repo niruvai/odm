@@ -145,13 +145,21 @@ final class VideoConverter {
             return .failure(DMError.message(lastError))
         }
 
-        // Replace the original with the converted .mp4.
+        // Replace the original with the converted .mp4. The original is removed only after the
+        // converted file is safely in place, so a failed move can never leave the user with no file.
+        let fm = FileManager.default
+        let wanted = dir.appendingPathComponent(base + ".mp4")
         do {
-            try FileManager.default.removeItem(at: input)
-            let final = FileUtil.freeURL(for: dir.appendingPathComponent(base + ".mp4"))
-            try FileManager.default.moveItem(at: temp, to: final)
+            if wanted.standardizedFileURL.path == input.standardizedFileURL.path {
+                _ = try fm.replaceItemAt(input, withItemAt: temp)
+                return .success(input)
+            }
+            let final = FileUtil.freeURL(for: wanted)
+            try fm.moveItem(at: temp, to: final)
+            try? fm.removeItem(at: input)
             return .success(final)
         } catch {
+            try? fm.removeItem(at: temp)
             return .failure(error)
         }
     }

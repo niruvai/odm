@@ -272,7 +272,19 @@ final class DownloadManager: ObservableObject {
         }
     }
 
-    private func finishVideo(_ item: DownloadItem, file: URL) {
+    private func finishVideo(_ item: DownloadItem, file reported: URL) {
+        // Never mark a video "Completed" unless the file is really there.
+        guard let file = Self.locateVideoFile(reported) else {
+            timing(item, "finished but file missing: \(reported.path)")
+            item.status = .failed
+            item.stage = nil
+            item.speed = 0
+            item.connections = 0
+            item.errorMessage = "The video finished downloading, but its file couldn't be found in \(reported.deletingLastPathComponent().path). Press Resume to download it again."
+            changed()
+            schedule()
+            return
+        }
         item.fileName = file.lastPathComponent
         item.directory = file.deletingLastPathComponent().path
         let size = (try? FileManager.default.attributesOfItem(atPath: file.path)[.size] as? NSNumber)?.int64Value
@@ -287,6 +299,38 @@ final class DownloadManager: ObservableObject {
         changed()
         notifyCompleted(item)
         schedule()
+    }
+
+    /// Finds the finished video file. yt-dlp reports the path, but the name can differ slightly from
+    /// what is on disk (Unicode normalization, a changed extension, or a converted copy left hidden
+    /// after an interrupted conversion). Returns nil only when no matching file exists.
+    static func locateVideoFile(_ reported: URL) -> URL? {
+        let fm = FileManager.default
+        if fm.fileExists(atPath: reported.path) { return reported }
+
+        let dir = reported.deletingLastPathComponent()
+        let norm: (String) -> String = { $0.precomposedStringWithCanonicalMapping }
+        let stem = norm(reported.deletingPathExtension().lastPathComponent)
+        guard let names = try? fm.contentsOfDirectory(atPath: dir.path) else { return nil }
+
+        // Same name, or same name with another video extension (e.g. .webm instead of .mp4).
+        let skip: Set<String> = ["part", "ytdl", "odmpart", "temp", "tmp"]
+        if let match = names.first(where: { name in
+            let ext = (name as NSString).pathExtension.lowercased()
+            return !name.hasPrefix(".") && !skip.contains(ext)
+                && norm((name as NSString).deletingPathExtension) == stem
+        }) {
+            return dir.appendingPathComponent(match)
+        }
+
+        // A finished conversion that was never moved into place: make it visible again.
+        if let hidden = names.first(where: { norm($0) == "." + stem + ".odmconvert.mp4" }) {
+            let target = FileUtil.freeURL(for: dir.appendingPathComponent(stem + ".mp4"))
+            if (try? fm.moveItem(at: dir.appendingPathComponent(hidden), to: target)) != nil {
+                return target
+            }
+        }
+        return nil
     }
 
     /// Facebook and some YouTube qualities come as VP9/AV1 video or Opus audio, which editing
@@ -608,10 +652,23 @@ final class DownloadManager: ObservableObject {
 
     func open(_ item: DownloadItem) {
         guard item.status == .completed else { reveal(item); return }
+        refreshVideoLocation(item)
+        guard FileManager.default.fileExists(atPath: item.fileURL.path) else { reveal(item); return }
         NSWorkspace.shared.open(item.fileURL)
     }
 
+    /// A completed video whose file isn't at the saved path: look for it under a slightly different name.
+    private func refreshVideoLocation(_ item: DownloadItem) {
+        guard item.kind == .video, item.status == .completed,
+              !FileManager.default.fileExists(atPath: item.fileURL.path),
+              let found = Self.locateVideoFile(item.fileURL) else { return }
+        item.fileName = found.lastPathComponent
+        item.directory = found.deletingLastPathComponent().path
+        changed()
+    }
+
     func reveal(_ item: DownloadItem) {
+        refreshVideoLocation(item)
         let fm = FileManager.default
         if item.status == .completed, fm.fileExists(atPath: item.fileURL.path) {
             NSWorkspace.shared.activateFileViewerSelecting([item.fileURL])
