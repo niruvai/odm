@@ -344,17 +344,7 @@ final class DownloadManager: ObservableObject {
             let info = VideoConverter.inspect(ffmpeg: ffmpeg, file: file)
             DispatchQueue.main.async {
                 guard let self = self, let item = item, item.runToken == token else { return }
-                // A video was asked for but only the sound arrived (YouTube sometimes withholds the
-                // video streams). Don't call that a finished video: remove the audio file and retry
-                // the same way as when no formats are offered (fresh yt-dlp, other player clients).
-                if let info = info, info.videoCodec == nil, info.audioCodec != nil {
-                    self.timing(item, "got audio only: \(file.lastPathComponent)")
-                    try? FileManager.default.removeItem(at: file)
-                    self.handleVideo(.failed("Requested format is not available (only audio was offered)"),
-                                     for: item, token: token)
-                    return
-                }
-                guard Prefs.convertForEditing, let info = info, info.needsConversion else {
+                guard let info = info, info.needsConversion else {
                     self.finishVideo(item, file: file)
                     return
                 }
@@ -416,7 +406,8 @@ final class DownloadManager: ObservableObject {
             item.connections = 1
         case .completed(let file):
             videoEngines[item.id] = nil
-            if item.videoQuality != "audio", let ffmpeg = YtDlp.shared.ffmpegPath {
+            if item.videoQuality != "audio", Prefs.convertForEditing,
+               let ffmpeg = YtDlp.shared.ffmpegPath {
                 convertIfNeeded(file, ffmpeg: ffmpeg, for: item, token: token)
                 return
             }
