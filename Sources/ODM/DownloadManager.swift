@@ -214,6 +214,17 @@ final class DownloadManager: ObservableObject {
         }
         changed()
 
+        // Don't start a video on a drive that is already full: it would only fail at the end.
+        if Self.isLowOnSpace(item.directory) {
+            item.status = .failed
+            item.stage = nil
+            item.errorMessage = Self.diskFullMessage(item.directory)
+            timing(item, "drive full: \(item.directory)")
+            changed()
+            schedule()
+            return
+        }
+
         // Attempt 0: normal. 1: after a 403 / no formats, refresh yt-dlp. 2: also try other YouTube
         // player clients. 3: no formats even then, so try without the browser sign-in.
         let attempt = item.videoAttempt
@@ -299,6 +310,35 @@ final class DownloadManager: ObservableObject {
         changed()
         notifyCompleted(item)
         schedule()
+    }
+
+    // MARK: Free space
+
+    /// Free bytes on the drive that holds `path` (nil if unknown).
+    static func freeSpace(_ path: String) -> Int64? {
+        var url = URL(fileURLWithPath: path)
+        // The folder may not exist yet: measure the nearest folder that does.
+        while !FileManager.default.fileExists(atPath: url.path), url.pathComponents.count > 1 {
+            url.deleteLastPathComponent()
+        }
+        let values = try? url.resourceValues(forKeys: [.volumeAvailableCapacityForImportantUsageKey,
+                                                       .volumeAvailableCapacityKey])
+        if let important = values?.volumeAvailableCapacityForImportantUsage, important > 0 { return important }
+        return values?.volumeAvailableCapacity.map(Int64.init)
+    }
+
+    /// Less than 300 MB free: a video (and its merge, which needs room for a second copy) won't fit.
+    static func isLowOnSpace(_ path: String) -> Bool {
+        guard let free = freeSpace(path) else { return false }
+        return free < 300 * 1024 * 1024
+    }
+
+    static func diskFullMessage(_ path: String) -> String {
+        let url = URL(fileURLWithPath: path)
+        let volume = (try? url.resourceValues(forKeys: [.volumeNameKey]))?.volumeName
+        let drive = volume.map { "The drive “\($0)”" } ?? "The drive"
+        let free = freeSpace(path).map { " (only \(ByteCountFormatter.string(fromByteCount: $0, countStyle: .file)) free)" } ?? ""
+        return "\(drive) is full\(free). Free up some space, or choose another download folder in Settings, then press Resume."
     }
 
     /// Finds the finished video file. yt-dlp reports the path, but the name can differ slightly from
@@ -446,7 +486,12 @@ final class DownloadManager: ObservableObject {
             }
             item.status = .failed
             item.stage = nil
-            if noFormats {
+            let diskFull = lower.contains("no space left") || lower.contains("errno 28")
+                || lower.contains("disk full")
+                || (lower.contains("conversion failed") && Self.isLowOnSpace(item.directory))
+            if diskFull {
+                item.errorMessage = Self.diskFullMessage(item.directory)
+            } else if noFormats {
                 item.errorMessage = "YouTube didn't offer a downloadable version of this video. Open Settings → Video and press “Update Video Tools”, then press Resume. If it still fails, the video may be private, members-only or blocked in your country."
             } else if lower.contains("could not find chrome cookies") || lower.contains("cookies database") {
                 item.errorMessage = "ODM couldn't read Chrome's cookies directly. Open this video in Chrome and press ODM's Download button on the video (or “Download video” in the extension) — that passes your YouTube sign-in to ODM."
