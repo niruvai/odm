@@ -285,7 +285,7 @@ final class DownloadManager: ObservableObject {
 
     private func finishVideo(_ item: DownloadItem, file reported: URL) {
         // Never mark a video "Completed" unless the file is really there.
-        guard let file = Self.locateVideoFile(reported) else {
+        guard let found = Self.locateVideoFile(reported) else {
             timing(item, "finished but file missing: \(reported.path)")
             item.status = .failed
             item.stage = nil
@@ -296,6 +296,7 @@ final class DownloadManager: ObservableObject {
             schedule()
             return
         }
+        let file = FileUtil.normalizeName(found, alsoTry: [reported.path])
         item.fileName = file.lastPathComponent
         item.directory = file.deletingLastPathComponent().path
         let size = (try? FileManager.default.attributesOfItem(atPath: file.path)[.size] as? NSNumber)?.int64Value
@@ -444,8 +445,10 @@ final class DownloadManager: ObservableObject {
             item.segments = [Segment(start: 0, end: total > 0 ? total - 1 : -1, downloaded: downloaded)]
             item.speed = speed
             item.connections = 1
-        case .completed(let file):
+        case .completed(let reportedFile):
             videoEngines[item.id] = nil
+            // Fix the name's Unicode form first, so the converter and Finder can open it.
+            let file = FileUtil.normalizeName(reportedFile)
             if item.videoQuality != "audio", Prefs.convertForEditing,
                let ffmpeg = YtDlp.shared.ffmpegPath {
                 convertIfNeeded(file, ffmpeg: ffmpeg, for: item, token: token)

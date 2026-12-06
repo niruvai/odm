@@ -83,7 +83,38 @@ enum FileUtil {
             let base = String((n as NSString).deletingPathExtension.prefix(180))
             n = ext.isEmpty ? base : base + "." + ext
         }
-        return n.isEmpty ? "download" : n
+        // Decomposed Unicode (NFD): on exFAT/FAT drives macOS can't open a name saved in another
+        // form (common in Bangla titles), and Finder then hides the file.
+        return n.isEmpty ? "download" : n.decomposedStringWithCanonicalMapping
+    }
+
+    /// Renames a finished file to the decomposed (NFD) form of its name, using the exact bytes so
+    /// nothing is normalized on the way. On exFAT/FAT drives a name saved in another Unicode form
+    /// (e.g. a precomposed Bangla "য়" or "ো") lists in Finder but can't be opened, so Finder and
+    /// editing apps don't show the file. Returns the URL to use afterwards.
+    static func normalizeName(_ file: URL, alsoTry others: [String] = []) -> URL {
+        // FileManager quietly converts paths, so look up and rename with the exact bytes (POSIX).
+        let exists: (String) -> Bool = { p in p.withCString { Darwin.access($0, F_OK) == 0 } }
+        for raw in [file.path] + others where exists(raw) {
+            let dir = (raw as NSString).deletingLastPathComponent
+            let name = (raw as NSString).lastPathComponent
+            let wanted = name.decomposedStringWithCanonicalMapping
+            // Swift compares Strings by meaning, so compare the actual bytes.
+            if Array(wanted.utf8) == Array(name.utf8) { return URL(fileURLWithPath: raw) }
+            let target = (dir as NSString).appendingPathComponent(wanted)
+            let tmp = (dir as NSString).appendingPathComponent(".odm-rename-\(UUID().uuidString).tmp")
+            // Two steps: on these drives both names count as "the same", so a direct rename does nothing.
+            let ok: Bool = raw.withCString { src in
+                tmp.withCString { t in
+                    guard Darwin.rename(src, t) == 0 else { return false }
+                    if target.withCString({ Darwin.rename(t, $0) }) == 0 { return true }
+                    _ = Darwin.rename(t, src)   // put it back as it was
+                    return false
+                }
+            }
+            if ok { return URL(fileURLWithPath: target) }
+        }
+        return file
     }
 
     /// Picks "name (1).ext", "name (2).ext"… if the name (or its partial file) is taken.
