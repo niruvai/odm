@@ -93,14 +93,24 @@ enum FileUtil {
     /// (e.g. a precomposed Bangla "য়" or "ো") lists in Finder but can't be opened, so Finder and
     /// editing apps don't show the file. Returns the URL to use afterwards.
     static func normalizeName(_ file: URL, alsoTry others: [String] = []) -> URL {
+        for raw in [file.path] + others {
+            if let fixed = normalizePath(raw) { return URL(fileURLWithPath: fixed) }
+        }
+        return file
+    }
+
+    /// Same, for a path string exactly as a tool printed it (no URL conversion on the way).
+    /// Returns the path to use, or nil when no file exists at `raw`.
+    static func normalizePath(_ raw: String) -> String? {
         // FileManager quietly converts paths, so look up and rename with the exact bytes (POSIX).
         let exists: (String) -> Bool = { p in p.withCString { Darwin.access($0, F_OK) == 0 } }
-        for raw in [file.path] + others where exists(raw) {
+        guard exists(raw) else { return nil }
+        do {
             let dir = (raw as NSString).deletingLastPathComponent
             let name = (raw as NSString).lastPathComponent
             let wanted = name.decomposedStringWithCanonicalMapping
             // Swift compares Strings by meaning, so compare the actual bytes.
-            if Array(wanted.utf8) == Array(name.utf8) { return URL(fileURLWithPath: raw) }
+            if Array(wanted.utf8) == Array(name.utf8) { return raw }
             let target = (dir as NSString).appendingPathComponent(wanted)
             let tmp = (dir as NSString).appendingPathComponent(".odm-rename-\(UUID().uuidString).tmp")
             // Two steps: on these drives both names count as "the same", so a direct rename does nothing.
@@ -112,9 +122,8 @@ enum FileUtil {
                     return false
                 }
             }
-            if ok { return URL(fileURLWithPath: target) }
+            return ok ? target : raw
         }
-        return file
     }
 
     /// Picks "name (1).ext", "name (2).ext"… if the name (or its partial file) is taken.

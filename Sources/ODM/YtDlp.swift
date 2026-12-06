@@ -620,7 +620,7 @@ final class VideoEngine {
         if userStopped {
             onEvent(.stopped)
         } else if status == 0, let path = filePath {
-            onEvent(.completed(URL(fileURLWithPath: path)))
+            onEvent(.completed(URL(fileURLWithPath: FileUtil.normalizePath(path) ?? path)))
         } else if status == 0 {
             onEvent(.failed("The video download finished without a file. Try again."))
         } else {
