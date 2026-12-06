@@ -511,6 +511,14 @@ final class VideoEngine {
             "--print", "after_move:TDMFILE %(filepath)s",
             "-o", (directory as NSString).appendingPathComponent("%(title).150B [%(id)s].%(ext)s"),
         ]
+        // Save Bangla letters in their decomposed form from the start ("য়" as য + ়, "ো" as ে + া).
+        // On exFAT/FAT drives macOS can't open a name with the other form, and Finder hides it.
+        // ODM also renames the finished file to the fully decomposed form (FileUtil.normalizePath).
+        for (from, to) in [("\u{09DF}", "\u{09AF}\u{09BC}"), ("\u{09DC}", "\u{09A1}\u{09BC}"),
+                           ("\u{09DD}", "\u{09A2}\u{09BC}"), ("\u{09CB}", "\u{09C7}\u{09BE}"),
+                           ("\u{09CC}", "\u{09C7}\u{09D7}")] {
+            args += ["--replace-in-metadata", "title", from, to]
+        }
 
         let height = Int(quality)
         if quality == "audio" {
