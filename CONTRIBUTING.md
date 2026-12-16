@@ -53,7 +53,7 @@ Every push to `main` that changes code is built by GitHub Actions and published 
 
 ## License
 
-By contributing, you agree that your contributions are released under the [MIT License](LICENSE).
+By contributing, you agree that your contributions are released under the same [license](LICENSE) as ODM (free to use, not for sale; MIT + Commons Clause).
 
 ---
 

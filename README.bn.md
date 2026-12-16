@@ -11,7 +11,7 @@
 [![Latest release](https://img.shields.io/github/v/release/niruvai/odm?label=release&color=2f6bff)](https://github.com/niruvai/odm/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/niruvai/odm/total?color=2f6bff)](https://github.com/niruvai/odm/releases)
 [![macOS 13+](https://img.shields.io/badge/macOS-13%2B-black?logo=apple)](#যা-লাগবে)
-[![License: MIT](https://img.shields.io/github/license/niruvai/odm?color=blue)](LICENSE)
+[![License: free to use, no selling](https://img.shields.io/badge/license-free%20to%20use%2C%20no%20selling-blue)](LICENSE)
 
 [**ডাউনলোড**](https://github.com/niruvai/odm/releases/latest) ·
 [ফিচার](#ফিচার) ·
@@ -160,4 +160,4 @@ cd odm
 
 ## লাইসেন্স
 
-[MIT লাইসেন্স](LICENSE)-এ প্রকাশিত — © ২০২৬ নিরব ইসলাম। ODM শেয়ার, fork বা এর উপর ভিত্তি করে কিছু বানালে copyright notice আর নির্মাতার নাম রেখে দিন।
+**ফ্রি ব্যবহারের জন্য, বিক্রির জন্য নয়।** ODM যে কেউ ফ্রিতে ব্যবহার করতে পারবেন (বাসায় বা অফিসে), কোড দেখতে ও নিজের জন্য বদলাতে পারবেন, আর ফ্রিতে শেয়ার করতে পারবেন। ভুল জানানো, নতুন ফিচারের আইডিয়া বা কোড দিয়ে সাহায্য করা সবাইকে স্বাগত। লেখকের লিখিত অনুমতি ছাড়া ODM বা এর উপর ভিত্তি করে বানানো কিছু বিক্রি করা যাবে না: এটা কপিরাইট লঙ্ঘন, এবং এর জন্য আইনি ব্যবস্থা নেওয়া হতে পারে। বিস্তারিত: [LICENSE](LICENSE) (MIT + Commons Clause)। শেয়ার বা fork করলে copyright notice আর নির্মাতার নাম রেখে দিন। © ২০২৬ নিরব ইসলাম।

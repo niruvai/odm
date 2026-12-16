@@ -12,7 +12,7 @@ Fast multi-connection downloads, a Chrome extension and one-click video download
 [![Downloads](https://img.shields.io/github/downloads/niruvai/odm/total?color=2f6bff)](https://github.com/niruvai/odm/releases)
 [![Build](https://img.shields.io/github/actions/workflow/status/niruvai/odm/release.yml?branch=main&label=build)](https://github.com/niruvai/odm/actions/workflows/release.yml)
 [![macOS 13+](https://img.shields.io/badge/macOS-13%2B-black?logo=apple)](#requirements)
-[![License: MIT](https://img.shields.io/github/license/niruvai/odm?color=blue)](LICENSE)
+[![License: free to use, no selling](https://img.shields.io/badge/license-free%20to%20use%2C%20no%20selling-blue)](LICENSE)
 
 [**Download**](https://github.com/niruvai/odm/releases/latest) ·
 [Features](#features) ·
@@ -188,4 +188,4 @@ Video downloads are powered by [yt-dlp](https://github.com/yt-dlp/yt-dlp) (Unlic
 
 ## License
 
-Released under the [MIT License](LICENSE) — © 2026 Nirob Islam. If you share, fork or build on ODM, keep the copyright notice and author credit.
+**Free to use, not for sale.** You can use ODM for free, at home or at work, read and change the code, and share it for free. Bug reports, ideas and pull requests are welcome. Selling ODM, or anything built mainly on it, is not allowed without written permission from the author: that is copyright infringement and may lead to legal action. See [LICENSE](LICENSE) (MIT + Commons Clause). If you share or fork ODM, keep the copyright notice and author credit. © 2026 Nirob Islam.

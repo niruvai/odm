@@ -1,6 +1,49 @@
+ODM License: free to use, not for sale
+
+Copyright (c) 2026 Nirob Islam (Md. Nurunnabi Islam Nirob). All rights reserved except as granted below.
+
+IN PLAIN WORDS
+  - You may use ODM for free, at home or at work.
+  - You may read the code, change it for your own use, and share it for free,
+    as long as you keep this license and the author's name.
+  - Help is welcome: report bugs, suggest features and send pull requests.
+  - You may NOT sell ODM, or anything built mainly on it, without written
+    permission from the author. This includes selling copies, charging for
+    downloads or installs, putting it in a paid bundle or paid app store
+    listing, or charging for hosting or support of it.
+  - Selling it without permission is copyright infringement. Your license ends
+    at once, and the author may take legal action, including takedown requests,
+    claims for damages, and any penalties the law provides.
+
+The full legal terms are below. If the plain words and the legal terms differ,
+the legal terms apply.
+
+----------------------------------------------------------------------------
+"Commons Clause" License Condition v1.0
+
+The Software is provided to you by the Licensor under the License, as defined
+below, subject to the following condition.
+
+Without limiting other conditions in the License, the grant of rights under
+the License will not include, and the License does not grant to you, the right
+to Sell the Software.
+
+For purposes of the foregoing, "Sell" means practicing any or all of the
+rights granted to you under the License to provide to third parties, for a fee
+or other consideration (including without limitation fees for hosting or
+consulting/ support services related to the Software), a product or service
+whose value derives, entirely or substantially, from the functionality of the
+Software. Any license notice or attribution required by the License must also
+include this Commons Clause License Condition notice.
+
+Software: ODM
+License: MIT
+Licensor: Nirob Islam (Md. Nurunnabi Islam Nirob)
+
+----------------------------------------------------------------------------
 MIT License
 
-Copyright (c) 2026 Nirob Islam (https://www.nirobislam.com)
+Copyright (c) 2026 Nirob Islam (Md. Nurunnabi Islam Nirob)
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -19,3 +62,26 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+(The MIT grant above, including the words "and/or sell", is limited by the
+Commons Clause condition: it does not include the right to Sell the Software.)
+
+----------------------------------------------------------------------------
+Termination
+
+If you Sell the Software, or break any other condition of this license, all
+rights granted to you end automatically and immediately. The author may then
+enforce their copyright under the law of any country where the infringement
+happens.
+
+Contributions
+
+Contributions (code, text, images or ideas sent as issues or pull requests)
+are welcome. By sending a contribution you agree that it is licensed under
+these same terms, and that the author may also use it in any version of
+ODM, under any license.
+
+Commercial permission
+
+To ask for permission to sell or to use ODM in a paid product, contact
+the author: nirob@nirobislam.com

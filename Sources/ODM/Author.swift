@@ -49,7 +49,7 @@ enum Author {
         NSApplication.shared.orderFrontStandardAboutPanel(options: [
             .applicationName: "ODM",
             .credits: credits,
-            NSApplication.AboutPanelOptionKey(rawValue: "Copyright"): "© 2026 \(name). MIT License.",
+            NSApplication.AboutPanelOptionKey(rawValue: "Copyright"): "© 2026 \(name). Free to use, not for sale.",
         ])
         NSApplication.shared.activate(ignoringOtherApps: true)
     }
@@ -99,7 +99,7 @@ struct AboutView: View {
 
             UpdateStatusView()
 
-            Text("© 2026 \(Author.name). Released under the MIT License — keep this notice and the author's name when you share or modify ODM.")
+            Text("© 2026 \(Author.name). Free to use, not for sale — selling ODM without permission is not allowed. Keep this notice and the author's name when you share or modify ODM.")
                 .font(.caption)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
