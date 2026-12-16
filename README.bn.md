@@ -4,9 +4,9 @@
 
 # ODM
 
-**macOS-এর জন্য ওপেন সোর্স ডাউনলোড ম্যানেজার**
+**macOS-এর জন্য ফ্রি ডাউনলোড ম্যানেজার**
 
-দ্রুত মাল্টি-কানেকশন ডাউনলোড, Chrome এক্সটেনশন আর এক ক্লিকে ভিডিও ডাউনলোড — সম্পূর্ণ ফ্রি ও ওপেন সোর্স।
+দ্রুত মাল্টি-কানেকশন ডাউনলোড, Chrome এক্সটেনশন আর এক ক্লিকে ভিডিও ডাউনলোড — সম্পূর্ণ ফ্রি, কোড GitHub-এ খোলা।
 
 [![Latest release](https://img.shields.io/github/v/release/niruvai/odm?label=release&color=2f6bff)](https://github.com/niruvai/odm/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/niruvai/odm/total?color=2f6bff)](https://github.com/niruvai/odm/releases)

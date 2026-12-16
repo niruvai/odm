@@ -6,7 +6,7 @@
 
 **Open Source Download Manager for macOS**
 
-Fast multi-connection downloads, a Chrome extension and one-click video downloads — free and open source.
+Fast multi-connection downloads, a Chrome extension and one-click video downloads — free to use, with its code on GitHub.
 
 [![Latest release](https://img.shields.io/github/v/release/niruvai/odm?label=release&color=2f6bff)](https://github.com/niruvai/odm/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/niruvai/odm/total?color=2f6bff)](https://github.com/niruvai/odm/releases)
