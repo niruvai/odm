@@ -21,6 +21,8 @@ Fast multi-connection downloads, a Chrome extension and one-click video download
 [FAQ](#troubleshooting) ·
 [বাংলায় পড়ুন](README.bn.md)
 
+⭐ **If ODM helps you, please star this repo** — it's how other Mac users find it.
+
 </div>
 
 ---
@@ -28,6 +30,20 @@ Fast multi-connection downloads, a Chrome extension and one-click video download
 ## Why ODM?
 
 Windows users have IDM. On macOS, browsers download each file over a single connection, and a dropped network often means starting over. **ODM** splits every file into parts, downloads them in parallel, and picks up exactly where it stopped — with a native SwiftUI interface that feels at home on the Mac.
+
+### ODM compared
+
+| | **ODM** | Safari / Chrome download | IDM |
+|---|:---:|:---:|:---:|
+| Runs on macOS | ✅ | ✅ | ❌ Windows only |
+| Price | **Free** | Free | Paid |
+| Several connections per file | ✅ up to 32 | ❌ one | ✅ |
+| Resume after a network drop or restart | ✅ | Sometimes | ✅ |
+| Takes over Chrome, Edge and Brave downloads | ✅ | — | ✅ |
+| One-click video download (YouTube, Facebook…) | ✅ | ❌ | ✅ |
+| Videos open in Premiere Pro / Final Cut (converted to H.264) | ✅ automatic | — | ❌ |
+| Progress window with every connection | ✅ | ❌ | ✅ |
+| Native Apple Silicon + Intel app | ✅ | ✅ | — |
 
 ## Features
 
