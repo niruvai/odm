@@ -44,7 +44,7 @@ enum Author {
         add("  ·  ")
         add("Email", link: email)
         add("\n")
-        add("Join the ODM Telegram channel", link: Telegram.channel)
+        add("Join the Namao Telegram channel", link: Telegram.channel)
 
         NSApplication.shared.orderFrontStandardAboutPanel(options: [
             .applicationName: "ODM",
@@ -64,7 +64,7 @@ struct AboutView: View {
                 .frame(width: 84, height: 84)
 
             VStack(spacing: 3) {
-                Text("ODM")
+                Text("Namao")
                     .font(.title.weight(.bold))
                 Text("Open Source Download Manager")
                     .foregroundStyle(.secondary)
@@ -92,14 +92,14 @@ struct AboutView: View {
             Button {
                 Telegram.open()
             } label: {
-                Label("Join the ODM Telegram Channel", systemImage: "paperplane.fill")
+                Label("Join the Namao Telegram Channel", systemImage: "paperplane.fill")
             }
             .buttonStyle(.borderedProminent)
             .help(Telegram.channel.absoluteString)
 
             UpdateStatusView()
 
-            Text("© 2026 \(Author.name). Free to use, not for sale — selling ODM without permission is not allowed. Keep this notice and the author's name when you share or modify ODM.")
+            Text("© 2026 \(Author.name). Free to use, not for sale — selling Namao without permission is not allowed. Keep this notice and the author's name when you share or modify Namao.")
                 .font(.caption)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)

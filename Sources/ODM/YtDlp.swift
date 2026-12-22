@@ -711,7 +711,7 @@ enum CookieStore {
 
     static func save(_ cookies: [BrowserCookie], for urlString: String) {
         guard !cookies.isEmpty, let f = fileURL(for: urlString) else { return }
-        var text = "# Netscape HTTP Cookie File\n# Written by ODM from the browser extension\n\n"
+        var text = "# Netscape HTTP Cookie File\n# Written by Namao from the browser extension\n\n"
         for c in cookies {
             let clean: (String) -> String = { $0.replacingOccurrences(of: "\t", with: " ").replacingOccurrences(of: "\n", with: "") }
             let hostOnly = c.hostOnly ?? !c.domain.hasPrefix(".")

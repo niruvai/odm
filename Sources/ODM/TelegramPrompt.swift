@@ -43,7 +43,7 @@ struct TelegramPromptView: View {
             }
 
             VStack(spacing: 8) {
-                Text("Join the ODM Telegram Channel")
+                Text("Join the Namao Telegram Channel")
                     .font(.title2.weight(.semibold))
                     .multilineTextAlignment(.center)
                 Text("Get new updates, features and announcements first.\nFacing a problem? Let us know there and we'll help.")

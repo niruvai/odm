@@ -91,10 +91,11 @@ final class Updater: ObservableObject {
               let tag = json["tag_name"] as? String,
               let build = Int(tag.replacingOccurrences(of: "build-", with: "")),
               let assets = json["assets"] as? [[String: Any]],
-              let zip = assets.first(where: { ($0["name"] as? String) == "ODM.zip" }),
+              let zip = assets.first(where: { ($0["name"] as? String) == "Namao.zip" })
+                ?? assets.first(where: { ($0["name"] as? String) == "ODM.zip" }),
               let urlString = zip["browser_download_url"] as? String,
               let url = URL(string: urlString) else { return nil }
-        let title = json["name"] as? String ?? "ODM build \(build)"
+        let title = json["name"] as? String ?? "Namao build \(build)"
         let notes = (json["body"] as? String ?? "")
             .components(separatedBy: "\n")
             .filter {
@@ -134,10 +135,13 @@ final class Updater: ObservableObject {
                 try FileManager.default.moveItem(at: tmp, to: zip)
                 DispatchQueue.main.async { self.state = .installing }
                 try self.unzip(zip, into: work)
-                let newApp = work.appendingPathComponent("ODM.app")
+                // The app inside is Namao.app (ODM.app in releases before the rename).
+                let found = (try? FileManager.default.contentsOfDirectory(at: work, includingPropertiesForKeys: nil)) ?? []
+                let newApp = found.first(where: { $0.pathExtension == "app" && $0.lastPathComponent != "__MACOSX" })
+                    ?? work.appendingPathComponent("Namao.app")
                 guard let bundle = Bundle(url: newApp),
                       bundle.bundleIdentifier == Bundle.main.bundleIdentifier else {
-                    throw DMError.message("The downloaded update is not a valid ODM app.")
+                    throw DMError.message("The downloaded update is not a valid Namao app.")
                 }
                 DispatchQueue.main.async { self.relaunch(into: newApp) }
             } catch {
@@ -173,7 +177,8 @@ final class Updater: ObservableObject {
         let current = Bundle.main.bundleURL
         let translocated = current.path.contains("/AppTranslocation/")
         if !translocated, fm.isWritableFile(atPath: current.deletingLastPathComponent().path) {
-            return current
+            // Installed under the old name (ODM.app): the update goes in as Namao.app next to it.
+            return current.deletingLastPathComponent().appendingPathComponent("Namao.app", isDirectory: true)
         }
         let home = fm.homeDirectoryForCurrentUser.appendingPathComponent("Applications", isDirectory: true)
         for dir in [URL(fileURLWithPath: "/Applications", isDirectory: true), home] {
@@ -181,7 +186,7 @@ final class Updater: ObservableObject {
                 try? fm.createDirectory(at: dir, withIntermediateDirectories: true)
             }
             if fm.isWritableFile(atPath: dir.path) {
-                return dir.appendingPathComponent("ODM.app", isDirectory: true)
+                return dir.appendingPathComponent("Namao.app", isDirectory: true)
             }
         }
         return nil
@@ -190,14 +195,20 @@ final class Updater: ObservableObject {
     /// Replaces this app with `newApp` after ODM quits, then opens it again.
     private func relaunch(into newApp: URL) {
         guard let target = Self.installTarget() else {
-            state = .failed("ODM can't write to the Applications folder. Drag ODM.app into Applications and try again.")
+            state = .failed("Namao can't write to the Applications folder. Drag Namao.app into Applications and try again.")
             return
         }
         let pid = ProcessInfo.processInfo.processIdentifier
+        // The copy that is running now, if it lives somewhere else (e.g. the old ODM.app): remove it.
+        let current = Bundle.main.bundleURL.standardizedFileURL
+        let oldCopy: String? = (current.path != target.standardizedFileURL.path
+            && !current.path.contains("/AppTranslocation/")
+            && current.lastPathComponent == "ODM.app") ? current.path : nil
         let script = """
         while kill -0 \(pid) 2>/dev/null; do sleep 0.2; done
         rm -rf "\(target.path)"
         /usr/bin/ditto --norsrc --noextattr "\(newApp.path)" "\(target.path)"
+        \(oldCopy.map { "if [ -d \"\(target.path)/Contents\" ]; then rm -rf \"\($0)\"; fi" } ?? "")
         /usr/bin/xattr -cr "\(target.path)" 2>/dev/null
         /usr/bin/open "\(target.path)"
         """
@@ -227,7 +238,7 @@ struct UpdateBanner: View {
                     .font(.title2)
                     .foregroundStyle(.white)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("A new version of ODM is ready")
+                    Text("A new version of Namao is ready")
                         .font(.headline)
                         .foregroundStyle(.white)
                     Text(subtitle(release))
@@ -278,7 +289,7 @@ struct UpdateBanner: View {
                         NSWorkspace.shared.open(url)
                     }
                 }
-                .help("Download the latest ODM.dmg and install it by hand.")
+                .help("Download the latest Namao.dmg and install it by hand.")
                 Button("Retry") { updater.install() }
             }
         default:
@@ -294,8 +305,8 @@ struct UpdateBanner: View {
 
     private func subtitle(_ r: Release) -> String {
         let first = r.notes.components(separatedBy: "\n").first ?? ""
-        return first.isEmpty ? "Build \(r.build) — ODM restarts and your downloads continue."
-                             : "\(first) — ODM restarts and your downloads continue."
+        return first.isEmpty ? "Build \(r.build) — Namao restarts and your downloads continue."
+                             : "\(first) — Namao restarts and your downloads continue."
     }
 
     typealias Release = Updater.Release
@@ -312,7 +323,7 @@ struct UpdateStatusView: View {
                 ProgressView().controlSize(.small)
                 Text("Checking for updates…").font(.caption)
             case .upToDate:
-                Label("ODM is up to date", systemImage: "checkmark.circle.fill")
+                Label("Namao is up to date", systemImage: "checkmark.circle.fill")
                     .font(.caption).foregroundStyle(.green)
             case .failed(let msg):
                 Text(msg).font(.caption).foregroundStyle(.red).lineLimit(2)

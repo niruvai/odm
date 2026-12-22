@@ -88,7 +88,7 @@ struct ChromeGuideView: View {
 
                 VStack(spacing: 0) {
                     stepRow(1, "Open the extensions page",
-                            "ODM opens it in \(ChromeHelper.browserName) for you. The address is also copied — paste it into the address bar if the page doesn't open.") {
+                            "Namao opens it in \(ChromeHelper.browserName) for you. The address is also copied — paste it into the address bar if the page doesn't open.") {
                         HStack(spacing: 8) {
                             Button("Open Extensions Page") { ChromeHelper.openExtensionsPage() }
                                 .disabled(ChromeHelper.browserURL == nil)
@@ -101,8 +101,8 @@ struct ChromeGuideView: View {
                         EmptyView()
                     }
                     Divider().padding(.leading, 64)
-                    stepRow(3, "Add the ODM extension",
-                            "Click “Load unpacked” and choose the ODM extension folder. In the folder window, press ⌘⇧G and paste the path. Or simply drag the folder from Finder onto the extensions page.") {
+                    stepRow(3, "Add the Namao extension",
+                            "Click “Load unpacked” and choose the Namao extension folder. In the folder window, press ⌘⇧G and paste the path. Or simply drag the folder from Finder onto the extensions page.") {
                         VStack(alignment: .leading, spacing: 8) {
                             Text(ChromeHelper.folderDisplayPath)
                                 .font(.system(.caption, design: .monospaced))
@@ -137,9 +137,9 @@ struct ChromeGuideView: View {
             Image(systemName: "puzzlepiece.extension.fill")
                 .font(.system(size: 46))
                 .foregroundStyle(Color.accentColor)
-            Text("Connect ODM to Chrome")
+            Text("Connect Namao to Chrome")
                 .font(.largeTitle.weight(.semibold))
-            Text("With the extension, Chrome downloads go to ODM automatically and video pages get an ODM download button. It takes about a minute.")
+            Text("With the extension, Chrome downloads go to Namao automatically and video pages get an Namao download button. It takes about a minute.")
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
                 .frame(maxWidth: 560)
@@ -203,7 +203,7 @@ struct ChromeGuideView: View {
                 Button("Skip for Now") { finish() }
                     .help("You can open this guide again from Settings → Browser.")
             }
-            Button(connected ? "Start Using ODM" : "Done") { finish() }
+            Button(connected ? "Start Using Namao" : "Done") { finish() }
                 .keyboardShortcut(.defaultAction)
                 .controlSize(.large)
         }

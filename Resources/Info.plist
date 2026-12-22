@@ -3,15 +3,15 @@
 <plist version="1.0">
 <dict>
     <key>CFBundleName</key>
-    <string>ODM</string>
+    <string>Namao</string>
     <key>CFBundleDisplayName</key>
-    <string>ODM</string>
+    <string>Namao</string>
     <key>NSHumanReadableCopyright</key>
-    <string>© 2026 Nirob Islam. ODM — Open Source Download Manager. Free to use, not for sale.</string>
+    <string>© 2026 Nirob Islam. Namao — Download Manager for Mac. Free to use, not for sale.</string>
     <key>CFBundleIdentifier</key>
     <string>app.odm.ODM</string>
     <key>CFBundleExecutable</key>
-    <string>ODM</string>
+    <string>Namao</string>
     <key>CFBundlePackageType</key>
     <string>APPL</string>
     <key>CFBundleShortVersionString</key>
@@ -32,7 +32,7 @@
     <array>
         <dict>
             <key>CFBundleURLName</key>
-            <string>ODM link</string>
+            <string>Namao link</string>
             <key>CFBundleURLSchemes</key>
             <array>
                 <string>odm</string>

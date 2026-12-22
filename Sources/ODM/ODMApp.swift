@@ -7,14 +7,14 @@ struct ODMApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
 
     var body: some Scene {
-        Window("ODM", id: "main") {
+        Window("Namao", id: "main") {
             RootView()
                 .environmentObject(DownloadManager.shared)
                 .frame(minWidth: 860, minHeight: 480)
         }
         .commands {
             CommandGroup(replacing: .appInfo) {
-                Button("About ODM") { Author.showAboutPanel() }
+                Button("About Namao") { Author.showAboutPanel() }
                 Button("Check for Updates…") { Updater.shared.check(userInitiated: true) }
                 Button("Join Telegram Channel…") { Telegram.open() }
             }
@@ -27,7 +27,7 @@ struct ODMApp: App {
                     .keyboardShortcut("v", modifiers: [.command, .shift])
             }
             CommandGroup(replacing: .help) {
-                Button("ODM Telegram Channel") { Telegram.open() }
+                Button("Namao Telegram Channel") { Telegram.open() }
                 Button("Report a Problem on GitHub") { NSWorkspace.shared.open(URL(string: "https://github.com/niruvai/odm/issues")!) }
             }
             CommandMenu("Downloads") {
@@ -45,7 +45,7 @@ struct ODMApp: App {
                 .environmentObject(DownloadManager.shared)
         }
 
-        MenuBarExtra("ODM", systemImage: "arrow.down.circle") {
+        MenuBarExtra("Namao", systemImage: "arrow.down.circle") {
             MenuBarView()
                 .environmentObject(DownloadManager.shared)
         }
@@ -55,7 +55,33 @@ struct ODMApp: App {
 final class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCenterDelegate {
     private var server: LocalServer?
 
+    /// Renames ".../ODM.app" to ".../Namao.app" and relaunches. Returns true when the app is quitting.
+    static func renameBundleIfNeeded() -> Bool {
+        let fm = FileManager.default
+        let current = Bundle.main.bundleURL
+        guard current.lastPathComponent == "ODM.app",
+              !current.path.contains("/AppTranslocation/") else { return false }
+        let dir = current.deletingLastPathComponent()
+        let target = dir.appendingPathComponent("Namao.app", isDirectory: true)
+        guard !fm.fileExists(atPath: target.path), fm.isWritableFile(atPath: dir.path) else { return false }
+        do {
+            try fm.moveItem(at: current, to: target)
+        } catch {
+            return false   // keep running as ODM.app; nothing is lost
+        }
+        let p = Process()
+        p.executableURL = URL(fileURLWithPath: "/bin/sh")
+        p.arguments = ["-c", "sleep 1; /usr/bin/open \"\(target.path)\""]
+        try? p.run()
+        DownloadManager.shared.save()
+        NSApplication.shared.terminate(nil)
+        return true
+    }
+
     func applicationDidFinishLaunching(_ notification: Notification) {
+        // The app was renamed from ODM to Namao. An older ODM installs its updates as ODM.app, so on
+        // the first launch rename the bundle to Namao.app and reopen it from there.
+        if Self.renameBundleIfNeeded() { return }
         NSApplication.shared.setActivationPolicy(.regular)
         _ = DownloadManager.shared
 

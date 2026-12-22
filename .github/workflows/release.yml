@@ -1,4 +1,4 @@
-# Builds ODM.app on every push to main and publishes it as a GitHub Release.
+# Builds Namao.app (formerly ODM) on every push to main and publishes it as a GitHub Release.
 # The app checks the latest release and offers "Update Now" to its users (it reads ODM.zip from each release).
 name: Build & Release
 
@@ -25,23 +25,30 @@ jobs:
         with:
           fetch-depth: 0   # full history: the build number is the commit count
 
-      - name: Build universal ODM.app
+      - name: Build universal Namao.app
         run: |
           chmod +x build.sh
           UNIVERSAL=1 ./build.sh
-          ditto -c -k --keepParent build/ODM.app build/ODM.zip
+          ditto -c -k --keepParent build/Namao.app build/Namao.zip
+          # Apps from before the rename (ODM) update from ODM.zip and expect ODM.app inside.
+          # Same app under the old folder name; it renames itself to Namao.app on first launch.
+          mkdir -p build/compat
+          ditto build/Namao.app build/compat/ODM.app
+          ditto -c -k --keepParent build/compat/ODM.app build/ODM.zip
           echo "BUILD=$(git rev-list --count HEAD)" >> "$GITHUB_ENV"
 
-      # ODM.dmg is for people downloading by hand: open it and drag ODM onto Applications.
-      # ODM.zip stays for the in-app updater. If the styled DMG fails, fall back to a plain one.
-      - name: Make ODM.dmg
+      # Namao.dmg is for people downloading by hand: open it and drag Namao onto Applications.
+      # The zips are for the in-app updater. If the styled DMG fails, fall back to a plain one.
+      - name: Make Namao.dmg
         run: |
-          if ! npx --yes appdmg@0.6.6 Resources/dmg/appdmg.json build/ODM.dmg; then
+          if ! npx --yes appdmg@0.6.6 Resources/dmg/appdmg.json build/Namao.dmg; then
             echo "Styled DMG failed; building a plain one."
-            rm -f build/ODM.dmg
-            mkdir -p build/dmg && cp -R build/ODM.app build/dmg/ && ln -s /Applications build/dmg/Applications
-            hdiutil create -volname ODM -srcfolder build/dmg -ov -format UDZO build/ODM.dmg
+            rm -f build/Namao.dmg
+            mkdir -p build/dmg && cp -R build/Namao.app build/dmg/ && ln -s /Applications build/dmg/Applications
+            hdiutil create -volname Namao -srcfolder build/dmg -ov -format UDZO build/Namao.dmg
           fi
+          # Old links point at ODM.dmg: publish the same file under that name too.
+          cp build/Namao.dmg build/ODM.dmg
 
       - name: Publish release
         env:
@@ -52,7 +59,7 @@ jobs:
             exit 0
           fi
           git log -1 --pretty=%B > notes.txt
-          gh release create "build-$BUILD" build/ODM.dmg build/ODM.zip \
-            --title "ODM build $BUILD" \
+          gh release create "build-$BUILD" build/Namao.dmg build/Namao.zip build/ODM.dmg build/ODM.zip \
+            --title "Namao build $BUILD" \
             --notes-file notes.txt \
             --latest

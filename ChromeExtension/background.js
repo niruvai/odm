@@ -1,5 +1,5 @@
-// ODM browser integration.
-// When the ODM app is running, Chrome downloads are cancelled and handed to the app
+// Namao browser integration.
+// When the Namao app is running, Chrome downloads are cancelled and handed to the app
 // (with cookies + referrer so links that need a login still work).
 // When the app is closed, Chrome downloads normally.
 
@@ -49,8 +49,8 @@ async function sendToApp(url, filename, referrer) {
   }
 }
 
-// Tell ODM the extension is installed and running (shown as "Chrome extension connected").
-// Harmless when ODM is closed.
+// Tell Namao the extension is installed and running (shown as "Chrome extension connected").
+// Harmless when Namao is closed.
 function sayHello() {
   fetch(API + "/hello", {
     method: "POST",
@@ -74,7 +74,7 @@ function baseDomain(host) {
 }
 
 // The site's cookies (e.g. your YouTube sign-in), so yt-dlp passes "confirm you're not a bot" checks.
-// They are sent only to the ODM app on this Mac (127.0.0.1).
+// They are sent only to the Namao app on this Mac (127.0.0.1).
 async function siteCookies(url) {
   try {
     const domain = baseDomain(new URL(url).hostname);
@@ -178,7 +178,7 @@ chrome.runtime.onInstalled.addListener(async () => {
   }
 });
 
-// Right-click menu: "Download with ODM"
+// Right-click menu: "Download with Namao"
 // Creating a menu item that already exists (e.g. the extension was reloaded twice quickly) is
 // harmless: in that case the existing item is just updated, and no error is reported.
 function ensureMenu(item) {
@@ -195,12 +195,12 @@ chrome.runtime.onInstalled.addListener(() => {
     void chrome.runtime.lastError;
     ensureMenu({
       id: "odm-link",
-      title: "Download with ODM",
+      title: "Download with Namao",
       contexts: ["link", "video", "audio", "image"],
     });
     ensureMenu({
       id: "odm-video",
-      title: "Download video with ODM",
+      title: "Download video with Namao",
       contexts: ["page", "link", "video"],
     });
   });
@@ -221,8 +221,8 @@ chrome.contextMenus.onClicked.addListener(async (info, tab) => {
     chrome.notifications?.create?.({
       type: "basic",
       iconUrl: "icons/icon128.png",
-      title: "ODM is not running",
-      message: "Open the ODM app and try again.",
+      title: "Namao is not running",
+      message: "Open the Namao app and try again.",
     });
   }
 });

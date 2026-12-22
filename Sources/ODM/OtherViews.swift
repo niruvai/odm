@@ -165,7 +165,7 @@ struct DetailPanel: View {
                                   systemImage: "person.badge.key")
                         }
                         .controlSize(.small)
-                        Text("Uses your sign-in from the ODM Chrome extension.")
+                        Text("Uses your sign-in from the Namao Chrome extension.")
                             .font(.caption)
                             .foregroundStyle(.secondary)
                     }
@@ -380,13 +380,13 @@ struct VideoSettingsView: View {
                 .fixedSize(horizontal: false, vertical: true)
 
             Toggle("Make videos work in editing apps", isOn: $convertForEditing)
-            Text("Some sites, like Facebook, send videos in a format Premiere Pro, Final Cut and iMovie can't open. ODM converts those to standard MP4 (H.264) after downloading. Videos that are already compatible are not changed.")
+            Text("Some sites, like Facebook, send videos in a format Premiere Pro, Final Cut and iMovie can't open. Namao converts those to standard MP4 (H.264) after downloading. Videos that are already compatible are not changed.")
                 .font(.caption)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
 
             Toggle("Use my browser sign-in for videos", isOn: $useCookies)
-            Text("Turn this on if a site says “confirm you're not a bot” or refuses the download. ODM then uses the sign-in the ODM Chrome extension sends when you press its Download button.")
+            Text("Turn this on if a site says “confirm you're not a bot” or refuses the download. Namao then uses the sign-in the Namao Chrome extension sends when you press its Download button.")
                 .font(.caption)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
@@ -416,7 +416,7 @@ struct MenuBarView: View {
             }
         }
         Divider()
-        Button("Open ODM") { showMain() }
+        Button("Open Namao") { showMain() }
         Button("Paste and Download") {
             showMain()
             manager.pasteAndDownload()
@@ -433,7 +433,7 @@ struct MenuBarView: View {
         Divider()
         Button("Join Telegram Channel") { Telegram.open() }
         Divider()
-        Button("Quit ODM") { NSApplication.shared.terminate(nil) }
+        Button("Quit Namao") { NSApplication.shared.terminate(nil) }
             .keyboardShortcut("q")
     }
 

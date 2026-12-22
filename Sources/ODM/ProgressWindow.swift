@@ -223,7 +223,7 @@ struct DownloadProgressView: View {
                     manager.pause(item)
                     close()
                 }
-                .help("Stop this download. It stays in the ODM list, where you can resume or delete it.")
+                .help("Stop this download. It stays in the Namao list, where you can resume or delete it.")
             }
         }
     }

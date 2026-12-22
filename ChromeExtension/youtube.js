@@ -1,8 +1,8 @@
-// Adds ODM download buttons on YouTube (like IDM's video panel):
-//  • a "⬇ ODM" pill next to YouTube's Like / Share buttons (always visible)
+// Adds Namao download buttons on YouTube (like IDM's video panel):
+//  • a "⬇ Namao" pill next to YouTube's Like / Share buttons (always visible)
 //  • a "Download" button on the top-right of the video player
 // Choosing a quality sends the page link (with your sign-in cookies, via the background
-// script) to the ODM app, which downloads it with yt-dlp.
+// script) to the Namao app, which downloads it with yt-dlp.
 
 (() => {
   if (window.__odmYouTubeLoaded) return; // injected twice (manifest + after an update)
@@ -87,19 +87,19 @@
     try {
       chrome.runtime.sendMessage({ type: "video", url: location.href, quality }, (res) => {
         if (chrome.runtime.lastError || !res || !res.ok) {
-          toast("ODM app is not running — open ODM and try again.");
+          toast("Namao app is not running — open Namao and try again.");
         } else {
-          toast("Sent to ODM ✓");
+          toast("Sent to Namao ✓");
         }
       });
     } catch (e) {
       // The extension was reloaded; this old copy of the script can't talk to it any more.
-      toast("ODM extension was updated — refresh this page (⌘R) and try again.");
+      toast("Namao extension was updated — refresh this page (⌘R) and try again.");
     }
   }
 
-  // While the user is choosing a quality, ODM starts getting the video info in the background,
-  // so the download starts sooner. Harmless if ODM is closed or older.
+  // While the user is choosing a quality, Namao starts getting the video info in the background,
+  // so the download starts sooner. Harmless if Namao is closed or older.
   function prefetch() {
     try {
       chrome.runtime.sendMessage({ type: "prefetch", url: location.href }, () => void chrome.runtime.lastError);
@@ -120,7 +120,7 @@
 
     const btn = document.createElement("button");
     btn.className = "odm-btn";
-    btn.title = "Download this video with ODM";
+    btn.title = "Download this video with Namao";
     const label = document.createElement("span");
     label.textContent = labelText;
     btn.append(icon(), label);
@@ -129,7 +129,7 @@
     menu.className = "odm-menu";
     const head = document.createElement("div");
     head.className = "odm-head";
-    head.textContent = "Download with ODM";
+    head.textContent = "Download with Namao";
     menu.appendChild(head);
     for (const [q, text] of QUALITIES) {
       const b = document.createElement("button");
@@ -181,7 +181,7 @@
     if (!row) return;
     if (existing && row.contains(existing) && existing.dataset.odmInstance === INSTANCE) return;
     existing?.remove();
-    row.appendChild(buildButton("odm-inline", "ODM"));
+    row.appendChild(buildButton("odm-inline", "Namao"));
   }
 
   let timer = null;

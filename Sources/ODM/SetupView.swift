@@ -35,9 +35,9 @@ struct SetupView: View {
                 .frame(width: 88, height: 88)
 
             VStack(spacing: 8) {
-                Text("Setting up ODM")
+                Text("Setting up Namao")
                     .font(.largeTitle.weight(.semibold))
-                Text("ODM is downloading the parts it needs for video downloads.\nThis happens only once.")
+                Text("Namao is downloading the parts it needs for video downloads.\nThis happens only once.")
                     .font(.body)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
@@ -72,13 +72,13 @@ struct SetupView: View {
                     .foregroundStyle(.red)
                     .multilineTextAlignment(.center)
                 HStack(spacing: 12) {
-                    Button("Quit ODM") { NSApplication.shared.terminate(nil) }
+                    Button("Quit Namao") { NSApplication.shared.terminate(nil) }
                     Button("Try Again") { tools.runSetup() }
                         .keyboardShortcut(.defaultAction)
                 }
             }
         } else {
-            Text("\(doneCount) of \(tools.steps.count) installed — please keep ODM open")
+            Text("\(doneCount) of \(tools.steps.count) installed — please keep Namao open")
                 .font(.callout)
                 .foregroundStyle(.secondary)
                 .monospacedDigit()

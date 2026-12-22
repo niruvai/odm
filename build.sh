@@ -1,6 +1,6 @@
 #!/bin/bash
-# Builds ODM.app from source.
-#   ./build.sh            -> build/ODM.app
+# Builds Namao.app (formerly ODM) from source.
+#   ./build.sh            -> build/Namao.app
 #   ./build.sh --install  -> also installs it to /Applications and opens it
 #
 # The .app is assembled and signed on the internal disk (in a temp folder), because
@@ -27,12 +27,12 @@ BUILD_NUMBER="$(git rev-list --count HEAD 2>/dev/null || true)"
 COMMIT="$(git rev-parse --short HEAD 2>/dev/null || true)"
 
 STAGE="$(mktemp -d "${TMPDIR:-/tmp}/odm.XXXXXX")"
-APP="$STAGE/ODM.app"
+APP="$STAGE/Namao.app"
 trap 'rm -rf "$STAGE"' EXIT
 
-echo "==> Creating ODM.app"
+echo "==> Creating Namao.app"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
-cp "$BIN_DIR/ODM" "$APP/Contents/MacOS/ODM"
+cp "$BIN_DIR/ODM" "$APP/Contents/MacOS/Namao"
 cp Resources/Info.plist "$APP/Contents/Info.plist"
 if [[ -n "$BUILD_NUMBER" ]]; then
   /usr/libexec/PlistBuddy -c "Set :CFBundleVersion $BUILD_NUMBER" "$APP/Contents/Info.plist"
@@ -61,6 +61,7 @@ codesign --verify --deep "$APP"
 
 if [[ "${1:-}" == "--install" ]]; then
   echo "==> Installing to /Applications"
+  pkill -x Namao 2>/dev/null || true
   pkill -x ODM 2>/dev/null || true
   # Earlier builds were called TurboDM; remove that copy so two apps don't share the browser bridge port.
   if [[ -d /Applications/TurboDM.app ]]; then
@@ -69,16 +70,16 @@ if [[ "${1:-}" == "--install" ]]; then
     rm -rf /Applications/TurboDM.app
   fi
   sleep 1
-  rm -rf /Applications/ODM.app
-  ditto --norsrc --noextattr "$APP" /Applications/ODM.app
-  open /Applications/ODM.app
+  rm -rf /Applications/ODM.app /Applications/Namao.app   # the app was called ODM before
+  ditto --norsrc --noextattr "$APP" /Applications/Namao.app
+  open /Applications/Namao.app
   echo ""
-  echo "Installed and launched: /Applications/ODM.app"
+  echo "Installed and launched: /Applications/Namao.app"
 else
-  rm -rf build/ODM.app
+  rm -rf build/Namao.app
   mkdir -p build
-  ditto --norsrc --noextattr "$APP" build/ODM.app
+  ditto --norsrc --noextattr "$APP" build/Namao.app
   echo ""
-  echo "Done: $(pwd)/build/ODM.app"
+  echo "Done: $(pwd)/build/Namao.app"
   echo "(Run ./build.sh --install to put it in /Applications.)"
 fi

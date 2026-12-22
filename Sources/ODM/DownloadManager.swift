@@ -497,10 +497,10 @@ final class DownloadManager: ObservableObject {
             } else if noFormats {
                 item.errorMessage = "YouTube didn't offer a downloadable version of this video. Open Settings → Video and press “Update Video Tools”, then press Resume. If it still fails, the video may be private, members-only or blocked in your country."
             } else if lower.contains("could not find chrome cookies") || lower.contains("cookies database") {
-                item.errorMessage = "ODM couldn't read Chrome's cookies directly. Open this video in Chrome and use “Download video” in the ODM extension — that passes your sign-in for this site to ODM."
+                item.errorMessage = "Namao couldn't read Chrome's cookies directly. Open this video in Chrome and use “Download video” in the Namao extension — that passes your sign-in for this site to Namao."
             } else if lower.contains("not a bot") || lower.contains("sign in to confirm") {
                 item.errorMessage = Prefs.useBrowserCookies
-                    ? "YouTube asked to confirm you're not a bot. Open the video in Chrome (signed in to YouTube) and press ODM's Download button there, so the extension can pass your sign-in."
+                    ? "YouTube asked to confirm you're not a bot. Open the video in Chrome (signed in to YouTube) and press Namao's Download button there, so the extension can pass your sign-in."
                     : "YouTube asked to confirm you're not a bot. Signing in fixes this: press “Use my browser sign-in and retry”."
             } else {
                 item.errorMessage = message.contains("403")
@@ -768,7 +768,7 @@ final class DownloadManager: ObservableObject {
         } else {
             let alert = NSAlert()
             alert.messageText = "Extension folder not found"
-            alert.informativeText = "Use the ChromeExtension folder from the ODM source folder instead."
+            alert.informativeText = "Use the ChromeExtension folder from the Namao source folder instead."
             alert.runModal()
         }
     }

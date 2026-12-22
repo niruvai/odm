@@ -14,7 +14,7 @@ fetch("http://127.0.0.1:9614/ping", { signal: AbortSignal.timeout(1000) })
   .catch(() => false)
   .then((ok) => {
     dot.className = "dot " + (ok ? "on" : "off");
-    statusText.textContent = ok ? "Connected to ODM" : "ODM app is not running";
+    statusText.textContent = ok ? "Connected to Namao" : "Namao app is not running";
   });
 
 // "Download video" for the current tab (YouTube, Facebook, Vimeo… anything yt-dlp supports)
@@ -39,6 +39,6 @@ grab.addEventListener("click", async () => {
   grabStatus.textContent = "Sending…";
   chrome.runtime.sendMessage({ type: "video", url: tab.url, quality: quality.value }, (res) => {
     grab.disabled = false;
-    grabStatus.textContent = res && res.ok ? "Sent to ODM ✓" : "ODM app is not running.";
+    grabStatus.textContent = res && res.ok ? "Sent to Namao ✓" : "Namao app is not running.";
   });
 });
