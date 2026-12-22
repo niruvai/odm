@@ -8,13 +8,13 @@
 
 Fast multi-connection downloads, a Chrome extension and one-click video downloads — free to use, with its code on GitHub.
 
-[![Latest release](https://img.shields.io/github/v/release/niruvai/odm?label=release&color=2f6bff)](https://github.com/niruvai/odm/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/niruvai/odm/total?color=2f6bff)](https://github.com/niruvai/odm/releases)
-[![Build](https://img.shields.io/github/actions/workflow/status/niruvai/odm/release.yml?branch=main&label=build)](https://github.com/niruvai/odm/actions/workflows/release.yml)
+[![Latest release](https://img.shields.io/github/v/release/niruvai/namao?label=release&color=2f6bff)](https://github.com/niruvai/namao/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/niruvai/namao/total?color=2f6bff)](https://github.com/niruvai/namao/releases)
+[![Build](https://img.shields.io/github/actions/workflow/status/niruvai/namao/release.yml?branch=main&label=build)](https://github.com/niruvai/namao/actions/workflows/release.yml)
 [![macOS 13+](https://img.shields.io/badge/macOS-13%2B-black?logo=apple)](#requirements)
 [![License: free to use, no selling](https://img.shields.io/badge/license-free%20to%20use%2C%20no%20selling-blue)](LICENSE)
 
-[**Download**](https://github.com/niruvai/odm/releases/latest) ·
+[**Download**](https://github.com/niruvai/namao/releases/latest) ·
 [Features](#features) ·
 [Install](#installation) ·
 [Usage](#usage) ·
@@ -67,7 +67,7 @@ Windows users have IDM. On macOS, browsers download each file over a single conn
 
 ## Installation
 
-1. Download **[Namao.dmg](https://github.com/niruvai/odm/releases/latest)** from the latest release.
+1. Download **[Namao.dmg](https://github.com/niruvai/namao/releases/latest)** from the latest release.
 2. Open it and drag **Namao** onto the **Applications** folder in the window.
 3. Open Namao. Because Namao is not notarized by Apple, macOS may block the first launch: open **System Settings → Privacy & Security**, scroll down and click **Open Anyway**.
 
@@ -150,8 +150,8 @@ Namao has no accounts, analytics or tracking. The browser extension talks only t
 Requires Apple's Command Line Tools (`xcode-select --install`); full Xcode is not needed.
 
 ```bash
-git clone https://github.com/niruvai/odm.git
-cd odm
+git clone https://github.com/niruvai/namao.git
+cd namao
 ./build.sh --install    # builds Namao.app and installs it to /Applications
 ```
 
@@ -190,7 +190,7 @@ Join the official **[Namao Telegram channel](https://t.me/+LsTZONGm-082MmI1)** f
 
 ## Contributing
 
-Bug reports and ideas are welcome in [Issues](https://github.com/niruvai/odm/issues). Pull requests are welcome too; read the [contributing guide](CONTRIBUTING.md) first. For security problems, please follow the [security policy](SECURITY.md) instead of opening a public issue.
+Bug reports and ideas are welcome in [Issues](https://github.com/niruvai/namao/issues). Pull requests are welcome too; read the [contributing guide](CONTRIBUTING.md) first. For security problems, please follow the [security policy](SECURITY.md) instead of opening a public issue.
 
 ## Acknowledgements
 

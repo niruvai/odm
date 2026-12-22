@@ -33,7 +33,7 @@ final class Updater: ObservableObject {
     @Published var dismissedBuild = UserDefaults.standard.integer(forKey: "updateDismissedBuild")
     @Published var showNotes = false      // "What's New" popover (no @State: builds without Xcode)
 
-    private let latestURL = URL(string: "https://api.github.com/repos/niruvai/odm/releases/latest")!
+    private let latestURL = URL(string: "https://api.github.com/repos/niruvai/namao/releases/latest")!
     private var timer: Timer?
     private var progressObservation: NSKeyValueObservation?
 
@@ -285,7 +285,7 @@ struct UpdateBanner: View {
             HStack(spacing: 8) {
                 Text(msg).font(.caption).foregroundStyle(.white).lineLimit(2)
                 Button("Download") {
-                    if let url = URL(string: "https://github.com/niruvai/odm/releases/latest") {
+                    if let url = URL(string: "https://github.com/niruvai/namao/releases/latest") {
                         NSWorkspace.shared.open(url)
                     }
                 }

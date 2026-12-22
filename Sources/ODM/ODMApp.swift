@@ -28,7 +28,7 @@ struct ODMApp: App {
             }
             CommandGroup(replacing: .help) {
                 Button("Namao Telegram Channel") { Telegram.open() }
-                Button("Report a Problem on GitHub") { NSWorkspace.shared.open(URL(string: "https://github.com/niruvai/odm/issues")!) }
+                Button("Report a Problem on GitHub") { NSWorkspace.shared.open(URL(string: "https://github.com/niruvai/namao/issues")!) }
             }
             CommandMenu("Downloads") {
                 Button("Resume All") { DownloadManager.shared.resumeAll() }

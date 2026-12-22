@@ -8,7 +8,7 @@ enum Author {
     static let email = URL(string: "mailto:nirob@nirobislam.com")!
     static let facebook = URL(string: "https://www.facebook.com/mdnurunnabiislamniroob")!
     static let instagram = URL(string: "https://www.instagram.com/niru_bhai_0/")!
-    static let github = URL(string: "https://github.com/niruvai/odm")!
+    static let github = URL(string: "https://github.com/niruvai/namao")!
 
     static var appVersion: String {
         let v = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "dev"

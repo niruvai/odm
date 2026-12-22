@@ -8,12 +8,12 @@
 
 দ্রুত মাল্টি-কানেকশন ডাউনলোড, Chrome এক্সটেনশন আর এক ক্লিকে ভিডিও ডাউনলোড — সম্পূর্ণ ফ্রি, কোড GitHub-এ খোলা।
 
-[![Latest release](https://img.shields.io/github/v/release/niruvai/odm?label=release&color=2f6bff)](https://github.com/niruvai/odm/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/niruvai/odm/total?color=2f6bff)](https://github.com/niruvai/odm/releases)
+[![Latest release](https://img.shields.io/github/v/release/niruvai/namao?label=release&color=2f6bff)](https://github.com/niruvai/namao/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/niruvai/namao/total?color=2f6bff)](https://github.com/niruvai/namao/releases)
 [![macOS 13+](https://img.shields.io/badge/macOS-13%2B-black?logo=apple)](#যা-লাগবে)
 [![License: free to use, no selling](https://img.shields.io/badge/license-free%20to%20use%2C%20no%20selling-blue)](LICENSE)
 
-[**ডাউনলোড**](https://github.com/niruvai/odm/releases/latest) ·
+[**ডাউনলোড**](https://github.com/niruvai/namao/releases/latest) ·
 [ফিচার](#ফিচার) ·
 [ইনস্টল](#ইনস্টল) ·
 [ব্যবহার](#ব্যবহার) ·
@@ -66,7 +66,7 @@ Windows-এ সবার জন্য আছে IDM। macOS-এ ব্রাউ
 
 ## ইনস্টল
 
-1. সর্বশেষ রিলিজ থেকে **[Namao.dmg](https://github.com/niruvai/odm/releases/latest)** নামান।
+1. সর্বশেষ রিলিজ থেকে **[Namao.dmg](https://github.com/niruvai/namao/releases/latest)** নামান।
 2. ফাইলটা খুলুন, তারপর উইন্ডোতে **Namao** টেনে পাশের **Applications** ফোল্ডারে ছেড়ে দিন।
 3. Namao খুলুন। Namao Apple-এর notarization করা নয়, তাই প্রথমবার macOS আটকাতে পারে: **System Settings → Privacy & Security**-এ গিয়ে নিচে **Open Anyway** চাপুন।
 
@@ -149,8 +149,8 @@ Namao-এ কোনো অ্যাকাউন্ট, অ্যানালি�
 Apple-এর Command Line Tools লাগবে (`xcode-select --install`); পুরো Xcode লাগবে না।
 
 ```bash
-git clone https://github.com/niruvai/odm.git
-cd odm
+git clone https://github.com/niruvai/namao.git
+cd namao
 ./build.sh --install    # Namao.app বানিয়ে /Applications-এ বসায়
 ```
 
@@ -162,7 +162,7 @@ cd odm
 
 ## অবদান রাখুন
 
-সমস্যা বা নতুন আইডিয়া জানাতে [Issues](https://github.com/niruvai/odm/issues)-এ লিখুন। কোড দিয়ে সাহায্য করতে চাইলে Pull Request পাঠান, তবে আগে [অবদান নির্দেশিকা](CONTRIBUTING.md#বাংলা) পড়ে নিন। নিরাপত্তার সমস্যা পাবলিক Issue-তে না লিখে [নিরাপত্তা নীতি](SECURITY.md) অনুসরণ করুন।
+সমস্যা বা নতুন আইডিয়া জানাতে [Issues](https://github.com/niruvai/namao/issues)-এ লিখুন। কোড দিয়ে সাহায্য করতে চাইলে Pull Request পাঠান, তবে আগে [অবদান নির্দেশিকা](CONTRIBUTING.md#বাংলা) পড়ে নিন। নিরাপত্তার সমস্যা পাবলিক Issue-তে না লিখে [নিরাপত্তা নীতি](SECURITY.md) অনুসরণ করুন।
 
 ## কৃতজ্ঞতা
 

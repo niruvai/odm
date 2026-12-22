@@ -6,7 +6,7 @@ Thanks for helping make ODM better. Bug fixes, new features, translations and do
 
 ## Before you start
 
-- **Bugs and ideas:** search the [Issues](https://github.com/niruvai/odm/issues) first. If nothing matches, open a new one using the template.
+- **Bugs and ideas:** search the [Issues](https://github.com/niruvai/namao/issues) first. If nothing matches, open a new one using the template.
 - **Big changes** (a new download engine feature, changes to the browser extension or the local bridge): open an issue first and describe your plan, so we can agree on the approach before you spend time on it.
 - **Security problems:** do not open a public issue. Follow the [security policy](SECURITY.md).
 
@@ -15,8 +15,8 @@ Thanks for helping make ODM better. Bug fixes, new features, translations and do
 Requires macOS 13 or later and Apple's Command Line Tools (`xcode-select --install`); full Xcode is not needed.
 
 ```bash
-git clone https://github.com/<your-username>/odm.git
-cd odm
+git clone https://github.com/<your-username>/namao.git
+cd namao
 ./build.sh --install    # builds ODM.app and installs it to /Applications
 ```
 
@@ -61,7 +61,7 @@ By contributing, you agree that your contributions are released under the same [
 
 ODM-এ অবদান রাখার জন্য ধন্যবাদ।
 
-- **বাগ বা আইডিয়া:** আগে [Issues](https://github.com/niruvai/odm/issues)-এ খুঁজে দেখুন, না পেলে নতুন Issue খুলুন।
+- **বাগ বা আইডিয়া:** আগে [Issues](https://github.com/niruvai/namao/issues)-এ খুঁজে দেখুন, না পেলে নতুন Issue খুলুন।
 - **বড় পরিবর্তন** করার আগে একটা Issue খুলে পরিকল্পনাটা জানান।
 - **Pull Request:** রিপো fork করুন, `main` থেকে নতুন branch বানান, `./build.sh --install` দিয়ে বিল্ড করে পরীক্ষা করুন, তারপর PR খুলে টেমপ্লেটটা পূরণ করুন।
 - **মনে রাখবেন:** `main`-এ কোডের প্রতিটা পরিবর্তন নিজে থেকে নতুন রিলিজ হয়ে সব ইউজারের কাছে আপডেট হিসেবে যায়। তাই `.github/workflows/`, `build.sh` বা `Updater.swift` বদলাবেন না, যদি না মেইনটেইনার Issue-তে সেটা চেয়ে থাকেন।

@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-Only the [latest release](https://github.com/niruvai/odm/releases/latest) of Namao receives security fixes. Namao updates itself, so please keep it up to date (menu **Namao → Check for Updates…**).
+Only the [latest release](https://github.com/niruvai/namao/releases/latest) of Namao receives security fixes. Namao updates itself, so please keep it up to date (menu **Namao → Check for Updates…**).
 
 ## Reporting a vulnerability
 
@@ -10,7 +10,7 @@ Only the [latest release](https://github.com/niruvai/odm/releases/latest) of Nam
 
 Report them privately instead:
 
-1. Open the [Security tab](https://github.com/niruvai/odm/security) of this repository
+1. Open the [Security tab](https://github.com/niruvai/namao/security) of this repository
 2. Click **Report a vulnerability**
 3. Describe the problem, how to reproduce it, and which Namao build you use (Settings → About)
 
