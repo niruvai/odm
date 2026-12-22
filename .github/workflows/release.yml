@@ -1,5 +1,5 @@
 # Builds Namao.app (formerly ODM) on every push to main and publishes it as a GitHub Release.
-# The app checks the latest release and offers "Update Now" to its users (it reads ODM.zip from each release).
+# The app checks the latest release and offers "Update Now" to its users (it reads Namao.zip, or ODM.zip in older builds).
 name: Build & Release
 
 on:
