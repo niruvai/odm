@@ -141,6 +141,14 @@ Open Namao. It keeps running in the menu bar when you close its window.
 - Namao runs on macOS only.
 </details>
 
+## Is Namao safe?
+
+- **Scanned by 61 antivirus engines: 0 detections.** [VirusTotal report for Namao.dmg (build 50)](https://www.virustotal.com/gui/file/0374d641b4a7dc1cf8319c408f9b5469d81d4b0d14d380d55a0ddd81deffe8a5).
+- **Built in public.** Every release is built from this repository by [GitHub Actions](.github/workflows/release.yml), on GitHub's own machines; anyone can read the build log.
+- **Check your download.** Each release lists SHA-256 checksums and includes a `SHA256SUMS.txt` file. In Terminal: `shasum -a 256 ~/Downloads/Namao.dmg` and compare it with the release page.
+- **Nothing leaves your Mac** except your downloads, see [Privacy](#privacy).
+- macOS asks you to click **Open Anyway** the first time because Namao is not yet notarized by Apple (that needs a paid Apple developer account). It is not a sign of malware.
+
 ## Privacy
 
 Namao has no accounts, analytics or tracking. The browser extension talks only to the Namao app on your own Mac (`127.0.0.1`). Website sign-in cookies used for video downloads are stored locally in a private file that only your user account can read. Namao connects to the internet only to download your files, to install and update its video components, and to check GitHub for app updates.

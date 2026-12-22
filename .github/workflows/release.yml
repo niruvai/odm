@@ -59,7 +59,16 @@ jobs:
             exit 0
           fi
           git log -1 --pretty=%B > notes.txt
-          gh release create "build-$BUILD" build/Namao.dmg build/Namao.zip build/ODM.dmg build/ODM.zip \
+          # Checksums, so anyone can check the file they downloaded is exactly the one built here.
+          (cd build && shasum -a 256 Namao.dmg Namao.zip ODM.dmg ODM.zip > SHA256SUMS.txt)
+          {
+            echo ""
+            echo "SHA-256 checksums (check with: shasum -a 256 Namao.dmg):"
+            echo '```'
+            cat build/SHA256SUMS.txt
+            echo '```'
+          } >> notes.txt
+          gh release create "build-$BUILD" build/Namao.dmg build/Namao.zip build/ODM.dmg build/ODM.zip build/SHA256SUMS.txt \
             --title "Namao build $BUILD" \
             --notes-file notes.txt \
             --latest
