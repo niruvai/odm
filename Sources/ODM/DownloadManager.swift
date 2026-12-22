@@ -497,7 +497,7 @@ final class DownloadManager: ObservableObject {
             } else if noFormats {
                 item.errorMessage = "YouTube didn't offer a downloadable version of this video. Open Settings → Video and press “Update Video Tools”, then press Resume. If it still fails, the video may be private, members-only or blocked in your country."
             } else if lower.contains("could not find chrome cookies") || lower.contains("cookies database") {
-                item.errorMessage = "ODM couldn't read Chrome's cookies directly. Open this video in Chrome and press ODM's Download button on the video (or “Download video” in the extension) — that passes your YouTube sign-in to ODM."
+                item.errorMessage = "ODM couldn't read Chrome's cookies directly. Open this video in Chrome and use “Download video” in the ODM extension — that passes your sign-in for this site to ODM."
             } else if lower.contains("not a bot") || lower.contains("sign in to confirm") {
                 item.errorMessage = Prefs.useBrowserCookies
                     ? "YouTube asked to confirm you're not a bot. Open the video in Chrome (signed in to YouTube) and press ODM's Download button there, so the extension can pass your sign-in."

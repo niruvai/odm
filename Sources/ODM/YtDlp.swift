@@ -323,7 +323,10 @@ final class YtDlp: ObservableObject {
         if let file = CookieStore.file(for: pageURL) {
             return ["--cookies", file.path]
         }
-        return ["--cookies-from-browser", "chrome"]
+        // No sign-in from the extension for this site yet (e.g. a pasted TikTok link): download
+        // without one. Reading Chrome's cookie database directly fails on most Macs, and public
+        // videos don't need a sign-in anyway.
+        return []
     }
 
     private func setStatus(_ s: String?) {
